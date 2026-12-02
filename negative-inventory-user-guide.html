@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>User Guide - Negative Inventory</title>
+<style>
+  :root{
+    /* synced với full-palette-v2 */
+    --accent:#2563EB;        /* CTA / link / active / Volume */
+    --accent-dark:#1D4ED8;
+    --accent-press:#1E40AF;
+    --accent-soft:#EEF2FF;
+    --accent-soft2:#DBEAFE;
+    --good:#0D9373;          /* positive / Mix */
+    --good-soft:#ECFDF5;
+    --amber:#D97706;         /* warning / Rate */
+    --amber-soft:#FFFBEB;
+    --amber-soft2:#FEF3C7;
+    --bad:#E03B3B;           /* negative */
+    --bad-soft:#FDF2F2;
+    --ink:#0F172A;           /* text primary */
+    --muted:#64748B;         /* text secondary */
+    --faint:#94A3B8;         /* text tertiary */
+    --line:#E2E8F0;          /* border default */
+    --line-strong:#CBD5E1;   /* border strong */
+    --bg:#F8FAFC;            /* surface bg */
+    --card:#FFFFFF;
+    --shadow:0 18px 48px -28px rgba(15,23,42,.30);
+    --shadow-sm:0 8px 24px -18px rgba(15,23,42,.34);
+    --ease:cubic-bezier(.32,.72,0,1);
+    --display:"Bahnschrift","Segoe UI Semibold","Segoe UI",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:Calibri,"Segoe UI",sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.58;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:60px;
+  }
+  .wrap{max-width:1000px;margin:0 auto;padding:0 28px;}
+  b,strong{color:var(--ink);}
+  a{color:var(--accent);}
+  code{
+    font-family:"Cascadia Code",Consolas,monospace;font-size:.85em;
+    background:#F1F5F9;padding:1px 6px;border-radius:5px;border:1px solid var(--line);
+    color:#475569;white-space:nowrap;
+  }
+
+  /* ============ EYEBROW ============ */
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-family:var(--display);
+    font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;
+    color:var(--accent);background:var(--accent-soft);
+    padding:6px 14px;border-radius:999px;margin:0 0 18px;
+  }
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);}
+
+  /* ============ HERO ============ */
+  header.hero{padding:64px 0 16px;}
+  .hero h1{
+    font-family:var(--display);
+    text-transform:uppercase;
+    font-size:clamp(32px,5.2vw,54px);line-height:1.02;margin:0 0 4px;font-weight:700;
+    color:var(--ink);letter-spacing:.01em;max-width:18ch;
+  }
+  .hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;}
+  .chip-meta{
+    display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;
+    color:var(--muted);background:var(--card);border:1px solid var(--line);
+    padding:8px 14px;border-radius:999px;
+  }
+  .chip-meta .sw{width:11px;height:11px;border-radius:3px;}
+
+  /* ============ STICKY NAV ============ */
+  nav.toc{position:sticky;top:0;z-index:40;margin-top:30px;}
+  .toc-inner{
+    display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:10px 14px;
+    background:rgba(255,255,255,.86);backdrop-filter:blur(16px);
+    border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow-sm);
+  }
+  .toc a{
+    text-decoration:none;color:var(--muted);font-size:13px;font-weight:700;
+    padding:7px 13px;border-radius:999px;transition:all .4s var(--ease);white-space:nowrap;
+  }
+  .toc a:hover{color:var(--accent);background:var(--accent-soft);}
+
+  /* ============ SECTIONS ============ */
+  section{padding:26px 0;}
+  .sec-inner{
+    background:var(--card);border:1px solid var(--line);border-radius:24px;
+    padding:30px 32px;box-shadow:var(--shadow);
+  }
+  .sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:8px;}
+  .sec-num{
+    font-family:var(--display);
+    font-size:clamp(28px,5vw,44px);font-weight:700;line-height:1;color:var(--accent-soft2);
+    letter-spacing:.01em;flex:0 0 auto;
+  }
+  h2{font-size:clamp(23px,3.3vw,31px);margin:0;font-weight:700;color:var(--ink);letter-spacing:-.015em;}
+  h3{font-size:21px;margin:0 0 6px;font-weight:700;color:var(--ink);}
+  h4{margin:22px 0 8px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:12.5px;color:var(--muted);}
+  p{margin:0 0 14px;font-size:16px;}
+  .muted{color:var(--muted);}
+  .lead{font-size:17px;}
+  .pagepoints{margin:14px 0 0;padding-left:0;list-style:none;}
+  .pagepoints li{position:relative;padding-left:18px;margin-bottom:9px;font-size:15px;line-height:1.62;}
+  .pagepoints li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--accent);}
+  .pagepoints li.watch::before{background:var(--amber);}
+
+  /* ============ JOURNEY DIAGRAM ============ */
+  .journey{display:flex;gap:14px;align-items:stretch;flex-wrap:wrap;margin:26px 0 8px;}
+  .jnode{
+    flex:1 1 240px;background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:20px 22px;box-shadow:var(--shadow-sm);border-top:4px solid var(--accent);
+  }
+  .jnode .stage{font-family:var(--display);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);}
+  .jnode h3{font-size:18px;margin:6px 0 2px;}
+  .jnode .grain{font-size:13px;font-weight:700;color:var(--good);margin-bottom:10px;}
+  .jnode .qline{font-size:14.5px;color:var(--ink);}
+  .jnode .drill{margin-top:14px;font-size:12.5px;color:var(--accent-dark);font-weight:700;background:var(--accent-soft);border-radius:8px;padding:8px 12px;}
+  .jarrow{align-self:center;font-size:26px;color:var(--faint);flex:0 0 auto;}
+  @media(max-width:760px){.jarrow{transform:rotate(90deg);}}
+
+  /* ============ LABEL BOX (Title/Sub/Note) ============ */
+  .screen{background:#F8FAFC;border:1px solid var(--line);border-radius:14px;padding:4px 0;margin:14px 0 22px;overflow:hidden;}
+  .screen .row{display:flex;gap:14px;padding:13px 20px;border-bottom:1px solid var(--line);}
+  .screen .row:last-child{border-bottom:none;}
+  .screen .k{flex:0 0 84px;font-family:var(--display);font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding-top:2px;}
+  .screen .v{font-size:14.5px;color:var(--ink);}
+  .screen .v.title{font-weight:700;color:var(--accent);font-size:16px;}
+  .screen .v.en{font-style:italic;}
+
+  /* ============ TABLES ============ */
+  .tbl-wrap{overflow-x:auto;margin:18px 0;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow-sm);}
+  table{border-collapse:collapse;width:100%;font-size:14.5px;background:var(--card);}
+  th,td{padding:12px 15px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+  thead th{
+    position:sticky;top:0;
+    background:#F1F5F9;color:#475569;font-weight:700;font-size:11px;
+    letter-spacing:.07em;text-transform:uppercase;border-bottom:2px solid var(--line-strong);
+  }
+  tbody tr:nth-child(even){background:#FAFBFC;}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:hover{background:var(--accent-soft);}
+  table.calc td:first-child{font-weight:700;color:var(--ink);white-space:normal;min-width:148px;}
+  table.calc td:first-child code{display:inline-block;margin-top:3px;font-size:11.5px;white-space:normal;}
+  table.calc td{white-space:normal;}
+  table.calc .ask{color:var(--muted);}
+  table.calc .read{color:var(--muted);font-size:13.5px;}
+  table.calc .read b{color:var(--ink);}
+  table.num th,table.num td{text-align:right;white-space:nowrap;}
+  table.num th:first-child,table.num td:first-child{text-align:left;}
+  table.num tr.total td{background:var(--accent-soft);font-weight:700;color:var(--accent-dark);}
+  table.num td.force{font-weight:700;text-align:left;}
+  table.num td.read{text-align:left;white-space:normal;color:var(--muted);font-size:13.5px;min-width:210px;}
+  table.num td.calc-cell{text-align:left;}
+  .pill{display:inline-block;padding:2px 9px;border-radius:6px;font-weight:700;font-size:13.5px;white-space:nowrap;}
+  .pill.v{background:var(--accent-soft2);color:var(--accent-dark);}
+  .pill.m{background:var(--good-soft);color:var(--good);}
+  .pill.r{background:var(--amber-soft);color:var(--amber);}
+  .pill.sum{background:var(--accent);color:#fff;}
+  .check{color:var(--good);font-weight:700;}
+  .glossary td:first-child{font-weight:700;color:var(--accent-dark);white-space:nowrap;}
+  .glossary td{white-space:normal;}
+
+  /* ============ TRAP / CALLOUT BOXES ============ */
+  .traps{margin:18px 0;}
+  .traps h4{margin-top:0;}
+  .trap{display:flex;gap:14px;background:var(--bad-soft);border-left:4px solid var(--bad);border-radius:0 12px 12px 0;padding:14px 18px;margin-bottom:12px;font-size:15px;}
+  .trap .ico{flex:0 0 auto;font-size:18px;line-height:1.5;}
+  .trap b{color:#b32f2f;}
+  .tip{display:flex;gap:14px;background:var(--good-soft);border-left:4px solid var(--good);border-radius:0 12px 12px 0;padding:16px 20px;margin:22px 0;font-size:15.5px;}
+  .tip .ico{flex:0 0 auto;font-size:20px;}
+  .tip b{color:var(--good);}
+  .note-amber{display:flex;gap:14px;background:var(--amber-soft);border-left:4px solid var(--amber);border-radius:0 12px 12px 0;padding:16px 20px;margin:18px 0;font-size:15px;}
+  .note-amber .ico{flex:0 0 auto;font-size:18px;}
+  .note-amber b{color:#b45309;}
+  blockquote.lede-q{
+    margin:0 0 8px;padding:20px 26px;font-size:18px;line-height:1.5;
+    background:var(--accent-soft);border-radius:16px;color:var(--ink);border-left:4px solid var(--accent);
+  }
+  blockquote.lede-q b{color:var(--accent-dark);}
+
+  /* ============ DEEP-DIVE EXPLAINER ============ */
+  .deepdive{
+    background:linear-gradient(180deg,#FBFCFF, #F6F9FF);
+    border:1px solid var(--accent-soft2);border-left:4px solid var(--accent);
+    border-radius:0 16px 16px 0;padding:22px 26px;margin:18px 0;
+  }
+  .deepdive .dd-eyebrow{font-family:var(--display);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;}
+  .deepdive h4{margin:0 0 10px;text-transform:none;letter-spacing:0;font-size:18px;color:var(--ink);}
+  .deepdive p{font-size:15px;}
+  .deepdive ul{margin:6px 0 12px;padding-left:20px;}
+  .deepdive li{margin-bottom:8px;font-size:15px;}
+  .dd-formula{
+    font-family:"Cascadia Code",Consolas,monospace;font-size:13px;
+    background:#fff;border:1px solid var(--line);border-radius:10px;
+    padding:12px 14px;margin:8px 0 14px;color:var(--ink);line-height:1.6;overflow-x:auto;
+  }
+  .dd-sub{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:12px 0;font-size:14.5px;}
+  .dd-sub.warn{border-left:4px solid var(--amber);}
+  .dd-sub.scope{border-left:4px solid var(--good);}
+  .dd-sub b.h{display:block;margin-bottom:4px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);}
+
+  /* ============ FORCE CARDS ============ */
+  .cards{display:grid;grid-template-columns:1fr;gap:18px;margin:22px 0 8px;}
+  @media(min-width:760px){.cards{grid-template-columns:repeat(3,1fr);}}
+  .fcard{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;border-top:4px solid var(--line);box-shadow:var(--shadow-sm);}
+  .fcard.v{border-top-color:var(--accent);}
+  .fcard.m{border-top-color:var(--good);}
+  .fcard.r{border-top-color:var(--amber);}
+  .fcard .fhead{padding:18px 20px 6px;}
+  .fcard .ico{font-size:26px;}
+  .fcard h3{margin:8px 0 2px;font-size:20px;}
+  .fcard.v h3{color:var(--accent-dark);}
+  .fcard.m h3{color:var(--good);}
+  .fcard.r h3{color:var(--amber);}
+  .fcard .sub{font-size:13.5px;color:var(--muted);font-weight:600;}
+  .fcard .fbody{padding:8px 20px 20px;display:flex;flex-direction:column;gap:12px;flex:1;}
+  .fcard .label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);font-weight:700;margin-bottom:3px;}
+  .fcard .mean{font-size:14.5px;}
+  .formula{font-family:"Cascadia Code",Consolas,monospace;font-size:12.5px;background:#F8FAFC;border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:var(--ink);line-height:1.5;}
+  .decision{font-size:14px;padding:12px 14px;border-radius:8px;}
+  .fcard.v .decision{background:var(--accent-soft);}
+  .fcard.m .decision{background:var(--good-soft);}
+  .fcard.r .decision{background:var(--amber-soft);}
+
+  .model-axes{display:flex;gap:16px;flex-wrap:wrap;margin:18px 0 4px;}
+  .model-axes div{flex:1 1 200px;background:#F8FAFC;border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:14.5px;}
+  .model-axes b{color:var(--accent-dark);}
+
+  .figure{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;margin:22px 0;text-align:center;box-shadow:var(--shadow-sm);}
+  .figure svg{max-width:100%;height:auto;}
+  .figure figcaption{margin-top:14px;font-size:14px;color:var(--muted);text-align:left;border-left:3px solid var(--good);padding-left:14px;}
+
+  .bridge-eq{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:24px 0 6px;font-size:18px;font-weight:700;}
+  .bridge-eq .chip{padding:8px 16px;border-radius:10px;color:#fff;}
+  .bridge-eq .chip.d{background:var(--accent);}
+  .bridge-eq .chip.v{background:var(--accent);}
+  .bridge-eq .chip.m{background:var(--good);}
+  .bridge-eq .chip.r{background:var(--amber);}
+  .bridge-eq .op{color:var(--faint);font-size:22px;}
+
+  /* ============ DATA-QUALITY NUMBERED ============ */
+  .dqlist{counter-reset:dq;display:grid;gap:16px;margin:20px 0;}
+  .dqitem{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px 20px 64px;position:relative;box-shadow:var(--shadow-sm);}
+  .dqitem::before{
+    counter-increment:dq;content:counter(dq);
+    position:absolute;left:18px;top:20px;width:32px;height:32px;border-radius:50%;
+    background:var(--accent);color:#fff;font-family:var(--display);font-weight:700;font-size:16px;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .dqitem h4{margin:0 0 6px;font-size:16px;color:var(--ink);text-transform:none;letter-spacing:0;}
+  .dqitem ul{margin:8px 0 0;padding-left:18px;}
+  .dqitem li{margin-bottom:6px;font-size:14.5px;}
+
+  /* ============ CASE STUDY ============ */
+  .step{margin:26px 0;}
+  .step-head{display:flex;align-items:center;gap:14px;margin-bottom:12px;}
+  .step-num{width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;font-family:var(--display);font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;flex:0 0 auto;}
+  .step-head h3{margin:0;font-size:19px;}
+  .shots{display:flex;flex-direction:column;gap:20px;margin:18px 0;}
+  .shot{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:var(--shadow-sm);}
+  .shot img{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line);}
+  .shot figcaption{font-size:14px;color:var(--muted);padding:12px 8px 4px;font-weight:600;}
+  .shot figcaption .badge{display:inline-block;font-family:var(--display);font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);padding:3px 9px;border-radius:6px;margin-right:8px;}
+  .calllist{background:var(--accent);color:#fff;border-radius:18px;padding:24px 28px;margin:24px 0;box-shadow:var(--shadow);}
+  .calllist h3{color:#fff;margin:0 0 12px;font-size:19px;}
+  .calllist ol{margin:0;padding-left:22px;}
+  .calllist li{margin-bottom:8px;font-size:15.5px;}
+  .calllist li b{color:#fff;}
+  .calllist .extra{font-size:14px;opacity:.9;margin-top:12px;}
+
+  /* ============ FOOTER ============ */
+  footer{padding:40px 0 10px;}
+  .foot-meta{font-size:13px;color:var(--muted);text-align:center;}
+  .foot-meta .sw{display:inline-block;width:11px;height:11px;border-radius:3px;vertical-align:middle;margin:0 2px 0 8px;}
+
+  @media(max-width:680px){
+    .wrap{padding:0 18px;}
+    .sec-inner{padding:22px 18px;border-radius:18px;}
+    .sec-head{gap:12px;}
+    .screen .row{flex-direction:column;gap:4px;}
+    .screen .k{flex:none;}
+  }
+
+  @media print{
+    @page{ size:A4; margin:14mm; }
+    html,body{background:#fff;padding:0;}
+    nav.toc{display:none!important;}
+    section{padding:10px 0;}
+    .sec-inner{box-shadow:none;border-radius:14px;padding:18px 20px;}
+    /* giữ màu nền các khối khi in */
+    .calllist,thead th,.pill,.bridge-eq .chip,.step-num,.dqitem::before,
+    .eyebrow,.shot figcaption .badge,.jnode,.fcard,.tip,.trap,.note-amber,
+    .deepdive,.dd-sub,blockquote.lede-q,.screen .v.title,tbody tr:nth-child(even){
+      -webkit-print-color-adjust:exact;print-color-adjust:exact;
+    }
+    /* bỏ bóng cho nhẹ */
+    .figure,.fcard,.jnode,.dqitem,.shot,.calllist,.deepdive,.tbl-wrap,.sec-inner{box-shadow:none;}
+    /* === CHỐNG CẮT GIỮA CHỪNG === */
+    /* không xé ngang các khối nội dung */
+    p,li,tr,.trap,.tip,.note-amber,.jnode,.fcard,.shot,.deepdive,.dd-sub,
+    .dd-formula,.formula,blockquote.lede-q,figure,.bridge-eq,.screen,.screen .row,
+    .step-head,.model-axes>div,.chip-meta{
+      break-inside:avoid; page-break-inside:avoid;
+    }
+    /* tiêu đề không bị bỏ lại lẻ loi cuối trang */
+    h1,h2,h3,h4,.sec-head,.step-head{ break-after:avoid; page-break-after:avoid; }
+    /* bảng: lặp lại header mỗi trang, không cắt giữa hàng */
+    thead{ display:table-header-group; }
+    tr{ break-inside:avoid; page-break-inside:avoid; }
+    /* ảnh case study không tràn/cắt qua trang */
+    .shot img{ max-height:170mm; width:auto; max-width:100%; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="eyebrow"><span class="dot"></span>User Guide · v1</div>
+  <h1>Negative Inventory</h1>
+  <p class="lead muted">Hướng dẫn đọc báo cáo tồn âm theo cửa hàng × mặt hàng.
+  <b>Đọc mục 01 và 02 trước</b> (thuật ngữ + lưu ý khi đọc), rồi mới xem từng trang.</p>
+  <div class="hero-meta">
+    <span class="chip-meta"><span class="sw" style="background:#2563EB"></span>2 trang chính + 1 panel bộ lọc</span>
+    <span class="chip-meta"><span class="sw" style="background:#0D9373"></span>Cập nhật mỗi sáng</span>
+    <span class="chip-meta"><span class="sw" style="background:#D97706"></span>Số theo tháng = số chốt ngày cuối tháng</span>
+  </div>
+</header>
+
+<nav class="toc"><div class="toc-inner">
+  <a href="#flow">00 · Luồng</a>
+  <a href="#glossary">01 · Thuật ngữ</a>
+  <a href="#notes">02 · Lưu ý</a>
+  <a href="#p1">03 · Overview</a>
+  <a href="#p2">04 · Detail</a>
+  <a href="#filters">05 · Bộ lọc</a>
+</div></nav>
+
+<!-- ================= 00 FLOW ================= -->
+<section id="flow"><div class="sec-inner">
+  <div class="sec-head"><div class="sec-num">00</div><h2>Luồng đọc báo cáo</h2></div>
+  <blockquote class="lede-q">
+    <b>Tồn âm đang lớn cỡ nào, đang tăng hay giảm, và nằm ở miền, cửa hàng, mặt hàng nào?</b>
+  </blockquote>
+
+  <div class="journey">
+    <div class="jnode">
+      <div class="stage">Trang 1</div><h3>Overview</h3>
+      <div class="grain">Theo tháng</div>
+      <div class="qline">Giá trị tồn âm và tỷ lệ dòng âm qua từng tháng, tách DC / DSD và nhóm hàng.</div>
+    </div>
+    <div class="jarrow">→</div>
+    <div class="jnode">
+      <div class="stage">Trang 2</div><h3>Detail</h3>
+      <div class="grain">Một tháng hoặc ngày mới nhất</div>
+      <div class="qline">Tồn âm nằm ở miền nào, cửa hàng nào, ngành hàng và mặt hàng nào?</div>
+      <div class="drill">Mở rộng xuống tận cửa hàng / mặt hàng</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ================= 01 GLOSSARY ================= -->
+<section id="glossary"><div class="sec-inner">
+  <div class="sec-head"><div class="sec-num">01</div><h2>Bảng thuật ngữ</h2></div>
+  <p class="muted">Tên trên báo cáo giữ tiếng Anh. Một <b>dòng</b> = một mặt hàng tại một cửa hàng.</p>
+
+  <div class="tbl-wrap"><table class="glossary">
+    <thead><tr><th>Tên trên báo cáo</th><th>Nghĩa</th><th>Lưu ý</th></tr></thead>
+    <tbody>
+      <tr><td><code>Negative Value</code> / <code>Negative Value Stock</code></td><td>Tổng giá trị tồn của mọi dòng có giá trị tồn dưới 0.</td><td>Cùng cách tính với báo cáo tồn âm cũ. Trên Overview là <b>đường nét đứt</b>; trên Detail là cột <code>Negative Value Stock</code>.</td></tr>
+      <tr><td>Cột <code>DC</code> / <code>DSD</code> trên biểu đồ giá trị (Overview)</td><td>Giá trị tồn âm của các dòng có <b>lượng</b> tồn dưới 0, tách theo kênh giao hàng.</td><td>Không gồm dòng chỉ âm giá trị mà lượng vẫn ≥ 0, nên đỉnh cột luôn thấp hơn đường nét đứt.</td></tr>
+      <tr><td><code>DC</code> / <code>DSD</code> (<code>Delivery Type</code>)</td><td><code>DC</code>: hàng về cửa hàng qua kho. <code>DSD</code>: nhà cung cấp giao thẳng tới cửa hàng.</td><td>Cùng thông tin với bộ lọc <code>Replenishment Mode</code> trong panel Filters.</td></tr>
+      <tr><td><code>% Negative SKU Lines</code></td><td>Tỷ lệ dòng đang âm lượng trong số dòng đang có tồn hoặc có bán trong 30 ngày.</td><td>Lớp <code>DC</code> và <code>DSD</code> cộng lại bằng tỷ lệ chung. Chỉ tính hàng <code>Active</code>.</td></tr>
+      <tr><td><code>%RT Negative Value Stock</code></td><td>Phần của <code>DC</code> hoặc <code>DSD</code> trong tổng giá trị âm của hàng đó (miền, cửa hàng, mặt hàng).</td><td><code>DC</code> + <code>DSD</code> = 100%. Khối <code>Total</code> luôn là 100%.</td></tr>
+      <tr><td><code>#Store</code></td><td>Số cửa hàng có ít nhất một dòng âm.</td><td>Cửa hàng âm ở cả hai kênh được đếm ở cả <code>DC</code> và <code>DSD</code>, nên hai khối cộng lại có thể lớn hơn <code>Total</code>.</td></tr>
+      <tr><td><code>#SKUs</code></td><td>Số mặt hàng đang âm ở ít nhất một cửa hàng.</td><td>Như <code>#Store</code>: <code>DC</code> + <code>DSD</code> có thể lớn hơn <code>Total</code>.</td></tr>
+      <tr><td><code>Stores negative</code></td><td>Số cửa hàng đang âm mặt hàng đó.</td><td>Số lớn nghĩa là lỗi lặp lại ở nhiều cửa hàng — thường do mặt hàng hoặc quy trình, không riêng một cửa hàng.</td></tr>
+      <tr><td><code>8 of 8 weeks</code></td><td>Số dòng âm ở cả 8 ngày Chủ nhật gần nhất.</td><td>Đây là phần âm kéo dài, nên ưu tiên xử lý trước. <code>DC</code> + <code>DSD</code> = <code>Total</code>.</td></tr>
+      <tr><td><code>Ownership</code></td><td><code>WCM</code>: hàng của công ty. <code>Consignment</code>: hàng ký gửi của nhà cung cấp.</td><td>Để <code>All</code> khi so với báo cáo cũ.</td></tr>
+      <tr><td><code>Assortment</code></td><td><code>Active</code>: mặt hàng đang trong danh mục bán của cửa hàng. <code>Out of assortment</code>: ngoài danh mục.</td><td>Mặc định <code>Active</code>. Các tỷ lệ % chỉ tính cho <code>Active</code>.</td></tr>
+      <tr><td><code>PO/STO stage</code></td><td>Tình trạng đơn hàng đang mở của dòng âm: <code>STO shipped, receipt overdue</code> · <code>Vendor says delivered, not received</code> · <code>STO in transit</code> · <code>Partially received</code> · <code>Ordered, not yet delivered</code> · <code>No open PO/STO</code>.</td><td>Chỉ gắn cho dòng âm lượng. <code>No open PO/STO</code> nghĩa là âm không phải do hàng đang chờ về.</td></tr>
+      <tr><td><code>Data as of</code></td><td>Ngày mới nhất có số trong báo cáo.</td><td>Thường là ngày hôm qua.</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<!-- ================= 02 NOTES ================= -->
+<section id="notes"><div class="sec-inner">
+  <div class="sec-head"><div class="sec-num">02</div><h2>Lưu ý khi đọc báo cáo</h2></div>
+  <p class="muted">Bốn điều dưới đây không thuộc về một cột nào, mà là cách đọc cả báo cáo.</p>
+  <div class="traps">
+    <div class="trap"><div class="ico">1</div><div><b>Số để so với báo cáo cũ là <code>Negative Value</code>.</b> Trên Overview đó là đường nét đứt, không phải đỉnh cột. Trên Detail là cột <code>Negative Value Stock</code>.</div></div>
+    <div class="trap"><div class="ico">2</div><div><b>Chọn một tháng = số chốt ngày cuối tháng đó.</b> Để trống slicer tháng ở Detail thì xem ngày mới nhất. Tháng đang chạy trên Overview cũng là số ngày mới nhất.</div></div>
+    <div class="trap"><div class="ico">3</div><div><b>Từ tháng 6/2026, nguồn dữ liệu ghi nhận hàng ký gửi và giá trị tồn khác trước.</b> Không so thẳng số trước và sau 6/2026.</div></div>
+    <div class="trap"><div class="ico">4</div><div><b>Số của vài ngày gần nhất có thể đổi nhẹ ở lần cập nhật sáng hôm sau</b>, vì nguồn ghi lại số của cả tháng đang chạy. Số các tháng đã chốt không đổi.</div></div>
+  </div>
+</div></section>
+
+<!-- ================= 03 PAGE 1 ================= -->
+<section id="p1"><div class="sec-inner">
+  <div class="sec-head"><div class="sec-num">03</div><h2>Overview</h2></div>
+  <p class="lead">Tồn âm lớn cỡ nào và đang tăng hay giảm qua từng tháng?</p>
+
+  <div class="shots"><figure class="shot">
+    <img src="case-study-assets/ni-01-overview.png" alt="Trang Overview">
+    <figcaption><span class="badge">Trang 1</span>Hàng trên: giá trị tồn âm theo tháng. Hàng dưới: tỷ lệ dòng âm theo tháng. Bên trái tách <code>DC</code> / <code>DSD</code>; bên phải tách thêm theo nhóm hàng.</figcaption>
+  </figure></div>
+
+  <ul class="pagepoints">
+    <li><b>Trên trái — giá trị theo tháng.</b> Cột chồng <code>DC</code> (xanh) và <code>DSD</code> (đỏ); đường nét đứt là <code>Negative Value</code>.</li>
+    <li><b>Trên phải — giá trị theo nhóm hàng.</b> Mỗi khung một nhóm: <code>Ambient</code>, <code>Fresh &amp; Chill &amp; Frozen</code>.</li>
+    <li><b>Dưới — <code>% Negative SKU Lines</code>.</b> Bên trái hai lớp <code>DC</code> + <code>DSD</code> cộng lại bằng tỷ lệ chung. Bên phải mỗi nhóm hàng tính trên số dòng của chính nhóm đó.</li>
+    <li><b>Slicer <code>Months</code></b> ở trang này chọn năm để xem các tháng trong năm.</li>
+    <li class="watch"><b>Dễ đọc sai nhất:</b> đỉnh cột chỉ là phần có lượng âm. Số tổng để báo cáo là điểm trên đường nét đứt.</li>
+  </ul>
+</div></section>
+
+<!-- ================= 04 PAGE 2 ================= -->
+<section id="p2"><div class="sec-inner">
+  <div class="sec-head"><div class="sec-num">04</div><h2>Detail</h2></div>
+  <p class="lead">Tồn âm nằm ở miền nào, cửa hàng nào, ngành hàng và mặt hàng nào?</p>
+
+  <div class="shots"><figure class="shot">
+    <img src="case-study-assets/ni-02-detail.png" alt="Trang Detail">
+    <figcaption><span class="badge">Trang 2</span>Matrix trên: theo khu vực (tab <code>by Region</code> / <code>by RSM/Sub-RSM</code>). Matrix dưới: theo ngành hàng và mặt hàng. Mỗi matrix chia ba khối <code>DC</code> · <code>DSD</code> · <code>Total</code>.</figcaption>
+  </figure></div>
+
+  <ul class="pagepoints">
+    <li><b>Hai tab đầu trang</b> đổi matrix trên: <code>by Region</code> (miền → tỉnh → quận → phường → cửa hàng) hoặc <code>by RSM/Sub-RSM</code>.</li>
+    <li><b>Matrix dưới</b> đi từ ngành hàng (<code>MCH3</code>) → brand → mặt hàng.</li>
+    <li><b>Bấm ⊞</b> ở đầu mỗi hàng để mở xuống cấp dưới. Hàng xếp sẵn theo âm nhiều nhất lên đầu.</li>
+    <li><b>Slicer <code>Months</code></b>: chọn một tháng để xem số chốt cuối tháng; để trống để xem ngày mới nhất.</li>
+    <li class="watch"><b>Dễ đọc sai nhất:</b> <code>#Store</code>, <code>#SKUs</code>, <code>Stores negative</code> ở <code>DC</code> + <code>DSD</code> có thể lớn hơn <code>Total</code>, vì cùng một cửa hàng hay mặt hàng có thể âm ở cả hai kênh.</li>
+  </ul>
+</div></section>
+
+<!-- ================= 05 FILTERS ================= -->
+<section id="filters"><div class="sec-inner">
+  <div class="sec-head"><div class="sec-num">05</div><h2>Bộ lọc — hai tầng</h2></div>
+
+  <h4>Tầng 1 — slicer ở cột trái</h4>
+  <div class="screen">
+    <div class="row"><div class="k">Months</div><div class="v">Overview: chọn năm. Detail: chọn <b>một</b> tháng, hoặc để trống để xem ngày mới nhất.</div></div>
+    <div class="row"><div class="k">Ownership</div><div class="v"><code>WCM</code> / <code>Consignment</code>. Mặc định <code>All</code>.</div></div>
+    <div class="row"><div class="k">Assortment</div><div class="v"><code>Active</code> / <code>Out of assortment</code>. Mặc định <code>Active</code>.</div></div>
+    <div class="row"><div class="k">PO/STO stage</div><div class="v">Lọc dòng âm theo tình trạng đơn hàng đang mở.</div></div>
+  </div>
+
+  <h4>Tầng 2 — panel <code>Filters Settings</code> (nút <code>Filters</code> ở cột trái)</h4>
+  <div class="shots">
+    <figure class="shot">
+      <img src="case-study-assets/ni-03-filter-store.png" alt="Store Filters">
+      <figcaption><span class="badge">Tab 1</span><b>Store Filters</b> — lọc theo Chain, Panel, Region, RSM, Concept, Project và từng cửa hàng.
+      Ô <b>Store Id mass filter</b> cho dán thẳng danh sách mã cửa hàng từ Excel, ngăn cách bằng dấu phẩy.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="case-study-assets/ni-04-filter-category.png" alt="Category Filters">
+      <figcaption><span class="badge">Tab 2</span><b>Category Filters</b> — lọc theo ngành hàng (MCH2 → MCH5), brand, mặt hàng, nhà sản xuất.
+      Ô <b>Product Id mass filter</b> dùng như ô mã cửa hàng.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="case-study-assets/ni-05-filter-product.png" alt="Product &amp; Delivery type Filters">
+      <figcaption><span class="badge">Tab 3</span><b>Product &amp; Delivery type Filters</b> — <code>Temperature Group</code> (nhóm hàng) và <code>Replenishment Mode</code> (<code>DC</code> / <code>DSD</code>).</figcaption>
+    </figure>
+  </div>
+
+  <div class="note-amber"><div class="ico">⚠️</div><div>
+    <b>Bấm <code>Apply</code> trước khi đóng panel</b>, nếu không lựa chọn sẽ không được áp.
+    Nút <code>Clear</code> nằm ngay cạnh và xoá sạch lựa chọn. Bấm <code>Back to Previous page</code> để quay về trang đang xem.
+  </div></div>
+</div></section>
+
+<footer><div class="foot-meta">
+  Negative Inventory · User Guide v1
+  <span class="sw" style="background:#2563EB"></span>
+  <span class="sw" style="background:#0D9373"></span>
+  <span class="sw" style="background:#D97706"></span>
+</div></footer>
+
+</div>
+</body>
+</html>
