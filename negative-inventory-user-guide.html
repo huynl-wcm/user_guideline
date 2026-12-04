@@ -166,8 +166,11 @@
   .pill.r{background:var(--amber-soft);color:var(--amber);}
   .pill.sum{background:var(--accent);color:#fff;}
   .check{color:var(--good);font-weight:700;}
-  .glossary td:first-child{font-weight:700;color:var(--accent-dark);white-space:nowrap;}
-  .glossary td{white-space:normal;}
+  .glossary{table-layout:fixed;width:100%;}
+  .glossary th:nth-child(1){width:24%;} .glossary th:nth-child(2),.glossary th:nth-child(3){width:38%;}
+  .glossary td:first-child{font-weight:700;color:var(--accent-dark);white-space:normal;}
+  .glossary td{white-space:normal;overflow-wrap:anywhere;}
+  .glossary code{white-space:normal;overflow-wrap:anywhere;}
 
   /* ============ TRAP / CALLOUT BOXES ============ */
   .traps{margin:18px 0;}
@@ -330,7 +333,7 @@
   <p class="lead muted">Hướng dẫn đọc báo cáo tồn âm theo cửa hàng × mặt hàng.
   <b>Đọc mục 01 và 02 trước</b> (thuật ngữ + lưu ý khi đọc), rồi mới xem từng trang.</p>
   <div class="hero-meta">
-    <span class="chip-meta"><span class="sw" style="background:#2563EB"></span>2 trang chính + 1 panel bộ lọc</span>
+    <span class="chip-meta"><span class="sw" style="background:#2563EB"></span>5 trang + 1 panel bộ lọc</span>
     <span class="chip-meta"><span class="sw" style="background:#0D9373"></span>Cập nhật mỗi sáng</span>
     <span class="chip-meta"><span class="sw" style="background:#D97706"></span>Số theo tháng = số chốt ngày cuối tháng</span>
   </div>
@@ -342,7 +345,10 @@
   <a href="#notes">02 · Lưu ý</a>
   <a href="#p1">03 · Overview</a>
   <a href="#p2">04 · Detail</a>
-  <a href="#filters">05 · Bộ lọc</a>
+  <a href="#p3">05 · 8 Weeks</a>
+  <a href="#p4">06 · Causes</a>
+  <a href="#p5">07 · Follow-up list</a>
+  <a href="#filters">08 · Bộ lọc</a>
 </div></nav>
 
 <!-- ================= 00 FLOW ================= -->
@@ -365,6 +371,25 @@
       <div class="qline">Tồn âm nằm ở miền nào, cửa hàng nào, ngành hàng và mặt hàng nào?</div>
       <div class="drill">Mở rộng xuống tận cửa hàng / mặt hàng</div>
     </div>
+    <div class="jarrow">→</div>
+    <div class="jnode">
+      <div class="stage">Trang 3</div><h3>8 Weeks</h3>
+      <div class="grain">8 tuần gần nhất</div>
+      <div class="qline">Tuần này tăng hay giảm, bao nhiêu dòng mới âm, bao nhiêu dòng đã hết âm, âm đã bao lâu?</div>
+    </div>
+    <div class="jarrow">→</div>
+    <div class="jnode">
+      <div class="stage">Trang 4</div><h3>Causes</h3>
+      <div class="grain">Ngày mới nhất</div>
+      <div class="qline">Âm do hàng đang chờ về, do bán mà không nhập, hay do dữ liệu?</div>
+    </div>
+    <div class="jarrow">→</div>
+    <div class="jnode">
+      <div class="stage">Trang 5</div><h3>Follow-up list</h3>
+      <div class="grain">Cửa hàng × mặt hàng</div>
+      <div class="qline">Dòng nào cần kiểm trước trong tuần này?</div>
+      <div class="drill">Mở thẳng từ Detail hoặc Causes</div>
+    </div>
   </div>
 </div></section>
 
@@ -377,14 +402,25 @@
     <thead><tr><th>Tên trên báo cáo</th><th>Nghĩa</th><th>Lưu ý</th></tr></thead>
     <tbody>
       <tr><td><code>Negative Value</code> / <code>Negative Value Stock</code></td><td>Tổng giá trị tồn của mọi dòng có giá trị tồn dưới 0.</td><td>Cùng cách tính với báo cáo tồn âm cũ. Trên Overview là <b>đường nét đứt</b>; trên Detail là cột <code>Negative Value Stock</code>.</td></tr>
-      <tr><td>Cột <code>DC</code> / <code>DSD</code> trên biểu đồ giá trị (Overview)</td><td>Giá trị tồn âm của các dòng có <b>lượng</b> tồn dưới 0, tách theo kênh giao hàng.</td><td>Không gồm dòng chỉ âm giá trị mà lượng vẫn ≥ 0, nên đỉnh cột luôn thấp hơn đường nét đứt.</td></tr>
+      <tr><td>Cột <code>DC</code> / <code>DSD</code> trên biểu đồ giá trị (Overview) · <code>Negative value (priced)</code></td><td>Giá trị tồn âm của các dòng có <b>lượng</b> tồn dưới 0, tách theo kênh giao hàng.</td><td>Không gồm dòng chỉ âm giá trị mà lượng vẫn ≥ 0, nên luôn nhỏ hơn <code>Negative Value</code>. Trang 8 Weeks ghi số đầy đủ ở dòng <code>Incl. value-only</code>.</td></tr>
       <tr><td><code>DC</code> / <code>DSD</code> (<code>Delivery Type</code>)</td><td><code>DC</code>: hàng về cửa hàng qua kho. <code>DSD</code>: nhà cung cấp giao thẳng tới cửa hàng.</td><td>Cùng thông tin với bộ lọc <code>Replenishment Mode</code> trong panel Filters.</td></tr>
-      <tr><td><code>% Negative SKU Lines</code></td><td>Tỷ lệ dòng đang âm lượng trong số dòng đang có tồn hoặc có bán trong 30 ngày.</td><td>Lớp <code>DC</code> và <code>DSD</code> cộng lại bằng tỷ lệ chung. Chỉ tính hàng <code>Active</code>.</td></tr>
+      <tr><td><code>% Negative SKU Lines</code> · <code>Share of moving lines</code></td><td>Tỷ lệ dòng đang âm lượng trong số dòng đang có tồn hoặc có bán trong 30 ngày.</td><td>Lớp <code>DC</code> và <code>DSD</code> cộng lại bằng tỷ lệ chung. Chỉ tính hàng <code>Active</code>.</td></tr>
       <tr><td><code>%RT Negative Value Stock</code></td><td>Phần của <code>DC</code> hoặc <code>DSD</code> trong tổng giá trị âm của hàng đó (miền, cửa hàng, mặt hàng).</td><td><code>DC</code> + <code>DSD</code> = 100%. Khối <code>Total</code> luôn là 100%.</td></tr>
       <tr><td><code>#Store</code></td><td>Số cửa hàng có ít nhất một dòng âm.</td><td>Cửa hàng âm ở cả hai kênh được đếm ở cả <code>DC</code> và <code>DSD</code>, nên hai khối cộng lại có thể lớn hơn <code>Total</code>.</td></tr>
       <tr><td><code>#SKUs</code></td><td>Số mặt hàng đang âm ở ít nhất một cửa hàng.</td><td>Như <code>#Store</code>: <code>DC</code> + <code>DSD</code> có thể lớn hơn <code>Total</code>.</td></tr>
       <tr><td><code>Stores negative</code></td><td>Số cửa hàng đang âm mặt hàng đó.</td><td>Số lớn nghĩa là lỗi lặp lại ở nhiều cửa hàng — thường do mặt hàng hoặc quy trình, không riêng một cửa hàng.</td></tr>
       <tr><td><code>8 of 8 weeks</code></td><td>Số dòng âm ở cả 8 ngày Chủ nhật gần nhất.</td><td>Đây là phần âm kéo dài, nên ưu tiên xử lý trước. <code>DC</code> + <code>DSD</code> = <code>Total</code>.</td></tr>
+      <tr><td><code>Negative lines</code></td><td>Số dòng có lượng tồn dưới 0.</td><td>Không đếm dòng chỉ âm giá trị, nên thấp hơn số dòng âm của báo cáo cũ.</td></tr>
+      <tr><td><code>Value-only</code></td><td>Dòng có lượng ≥ 0 nhưng giá trị tồn dưới 0.</td><td>Phần lớn do nguồn cập nhật lượng chậm hơn giá trị một ngày; thường tự hết vào hôm sau.</td></tr>
+      <tr><td><code>New this week</code> / <code>Resolved this week</code></td><td>Dòng đang âm mà Chủ nhật trước không âm / dòng Chủ nhật trước âm mà nay đã hết âm.</td><td>Tính mọi kênh giao hàng và mọi <code>PO/STO stage</code>, kể cả khi đang lọc.</td></tr>
+      <tr><td><code>WTD to …</code></td><td>Tuần hiện tại, tính tới ngày mới nhất.</td><td>Tuần chạy từ thứ Hai tới Chủ nhật.</td></tr>
+      <tr><td><code>Negative age</code> / <code>Days negative</code></td><td>Số ngày liên tục dòng bị âm, tính tới ngày đang xem.</td><td>Chia nhóm <code>1 day</code> → <code>90+ days</code>. Âm càng lâu càng khó tự hết.</td></tr>
+      <tr><td><code>Unpriced Lines</code> / <code>Why unpriced</code></td><td>Dòng âm lượng nhưng không có giá trị âm, kèm lý do: <code>Consignment</code> (hàng ký gửi) · <code>Unit suspect</code> (nghi sai đơn vị tính) · <code>Wrong-sign value</code> (giá trị dương) · <code>Zero book value</code> (giá trị bằng 0).</td><td><code>Wrong-sign value</code> phần lớn là ngày cuối của đợt âm (lượng cập nhật chậm một ngày), không phải lỗi giá.</td></tr>
+      <tr><td><code>Days of sales</code></td><td>Lượng đang thiếu bằng bao nhiêu ngày bán bình quân (30 ngày).</td><td><code>No sales</code>: không bán trong 30 ngày — âm mà không bán thường là lỗi nhập hoặc chuyển hàng.</td></tr>
+      <tr><td><code>Sales &amp; receipts, 30 days</code></td><td>Trong 30 ngày qua dòng có bán, có nhập hay không: <code>Sold &amp; received</code> · <code>Sold, no receipt</code> · <code>Received, no sales</code> · <code>No movement</code>.</td><td><code>Sold, no receipt</code> đi cùng <code>No open PO/STO</code>: bán mà không có hàng về và không có đơn — nên kiểm trước.</td></tr>
+      <tr><td><code>Pending qty</code></td><td>Lượng còn mở trên PO/STO gắn với dòng.</td><td>Bằng 0 khi dòng không có đơn mở.</td></tr>
+      <tr><td><code>Systemic (by item)</code> / <code>By store</code></td><td><code>Systemic</code>: mặt hàng âm ở nhiều cửa hàng cùng lúc. <code>By store</code>: các dòng còn lại — mặt hàng vẫn ổn ở phần lớn cửa hàng khác.</td><td>Nhiều cửa hàng = từ 10 cửa hàng và 10% số cửa hàng có mặt hàng, hoặc từ 3 cửa hàng và 50%. <code>Systemic</code> nên xử lý theo mặt hàng / nhà cung cấp, không giao từng cửa hàng.</td></tr>
+      <tr><td><code>Hidden</code></td><td>Số dòng <code>Unit suspect</code> đang ẩn khỏi Follow-up list.</td><td>Lỗi danh mục đơn vị tính, cửa hàng không tự sửa được.</td></tr>
       <tr><td><code>Ownership</code></td><td><code>WCM</code>: hàng của công ty. <code>Consignment</code>: hàng ký gửi của nhà cung cấp.</td><td>Để <code>All</code> khi so với báo cáo cũ.</td></tr>
       <tr><td><code>Assortment</code></td><td><code>Active</code>: mặt hàng đang trong danh mục bán của cửa hàng. <code>Out of assortment</code>: ngoài danh mục.</td><td>Mặc định <code>Active</code>. Các tỷ lệ % chỉ tính cho <code>Active</code>.</td></tr>
       <tr><td><code>PO/STO stage</code></td><td>Tình trạng đơn hàng đang mở của dòng âm: <code>STO shipped, receipt overdue</code> · <code>Vendor says delivered, not received</code> · <code>STO in transit</code> · <code>Partially received</code> · <code>Ordered, not yet delivered</code> · <code>No open PO/STO</code>.</td><td>Chỉ gắn cho dòng âm lượng. <code>No open PO/STO</code> nghĩa là âm không phải do hàng đang chờ về.</td></tr>
@@ -443,16 +479,106 @@
   </ul>
 </div></section>
 
-<!-- ================= 05 FILTERS ================= -->
+<!-- ================= 05 PAGE 3 ================= -->
+<section id="p3"><div class="sec-inner">
+  <div class="sec-head"><div class="sec-num">05</div><h2>8 Weeks</h2></div>
+  <p class="lead">Tồn âm tuần này tăng hay giảm, và đã âm bao lâu?</p>
+
+  <div class="shots"><figure class="shot">
+    <img src="case-study-assets/ni-06-8weeks.png" alt="Trang 8 Weeks">
+    <figcaption><span class="badge">Trang 3</span>Hàng trên: 5 thẻ của tuần hiện tại. Trái: giá trị âm theo tuổi âm qua từng tuần. Phải: tỷ lệ dòng âm theo miền × tuần.</figcaption>
+  </figure></div>
+
+  <ul class="pagepoints">
+    <li><b>5 thẻ trên cùng</b>: <code>Negative lines</code>, <code>Share of moving lines</code>, <code>Negative value (priced)</code>, <code>New this week</code>, <code>Resolved this week</code>. Số nhỏ dưới thẻ là của tuần trước.</li>
+    <li><b>Biểu đồ trái</b>: mỗi cột là một Chủ nhật, cột cuối là ngày mới nhất; màu càng đậm là âm càng lâu. Tab <code>Lines</code> / <code>Value (priced)</code> đổi giữa số dòng và giá trị.</li>
+    <li><b>Bảng phải</b>: tỷ lệ dòng âm theo miền qua 9 mốc; ô càng đậm càng cao. Bấm ⊞ để mở xuống.</li>
+    <li><b>Dòng cuối trang</b> cân số: tuần trước − resolved + new (± dòng đổi phạm vi) = số hiện tại.</li>
+    <li><b>Trang này không có slicer tháng</b>: luôn là 8 tuần trọn gần nhất cộng tuần đang chạy.</li>
+    <li class="watch"><b>Dễ đọc sai nhất:</b> <code>Negative value (priced)</code> chỉ gồm dòng âm lượng. Số khớp Detail là dòng <code>Incl. value-only</code> ngay dưới.</li>
+  </ul>
+</div></section>
+
+<!-- ================= 06 PAGE 4 ================= -->
+<section id="p4"><div class="sec-inner">
+  <div class="sec-head"><div class="sec-num">06</div><h2>Causes</h2></div>
+  <p class="lead">Âm do hàng đang chờ về, do bán mà không nhập, hay do dữ liệu?</p>
+
+  <div class="shots"><figure class="shot">
+    <img src="case-study-assets/ni-07-causes.png" alt="Trang Causes">
+    <figcaption><span class="badge">Trang 4</span>Đang chọn ô <code>No open PO/STO</code> × <code>Sold, no receipt</code>: cả trang lọc theo ô này và nút <code>Show these lines in Follow-up list →</code> (góc phải) sáng lên.</figcaption>
+  </figure></div>
+
+  <ul class="pagepoints">
+    <li><b>Dòng đỏ trên cùng</b> cho biết bao nhiêu % dòng âm không có đơn hàng nào đang mở — phần này không thể chờ hàng về là hết.</li>
+    <li><b>Trái</b>: số dòng âm theo <code>PO/STO stage</code>; mỗi dòng gắn với đơn đã đi xa nhất.</li>
+    <li><b>Bảng phải</b>: <code>PO/STO stage</code> × bán / nhập 30 ngày. Rê chuột vào một ô để xem nghĩa của hàng và cột (bảng dưới).</li>
+    <li><b>Hàng giữa</b>: <code>Days of sales</code> (thiếu bằng mấy ngày bán) và lý do một số dòng không có giá trị.</li>
+    <li><b>Ba ô dưới</b>: <code>Outside active assortment</code>, <code>Consignment</code>, <code>Data quality</code> — <b>không</b> nằm trong các tổng ở trên.</li>
+    <li class="watch"><b>Dễ đọc sai nhất:</b> trang chỉ xem ngày mới nhất (ô ngày ở cột trái), không đổi theo tháng.</li>
+  </ul>
+
+  <h4>Mỗi nhóm nghĩa là gì</h4>
+  <div class="tbl-wrap"><table class="glossary">
+    <thead><tr><th>Nhóm trên báo cáo</th><th>Nghĩa</th><th>Thường gặp</th></tr></thead>
+    <tbody>
+      <tr><td><code>STO shipped, receipt overdue</code></td><td>Kho đã xuất, cửa hàng chưa nhập phiếu nhận dù đã quá hạn.</td><td>Hàng đã tới nhưng chưa ghi nhận, hoặc thất lạc trên đường.</td></tr>
+      <tr><td><code>Vendor says delivered, not received</code></td><td>Nhà cung cấp báo đã giao, cửa hàng chưa nhập phiếu nhận.</td><td>Hàng đã tới nhưng chưa ghi nhận.</td></tr>
+      <tr><td><code>STO in transit</code></td><td>Kho đã xuất, hàng đang trên đường tới cửa hàng.</td><td>Thường tự hết khi cửa hàng nhận.</td></tr>
+      <tr><td><code>Partially received</code></td><td>Đã nhận một phần đơn, phần còn lại vẫn mở.</td><td>Thường tự hết khi nhận đủ.</td></tr>
+      <tr><td><code>Ordered, not yet delivered</code></td><td>Đã đặt hàng, hàng chưa giao.</td><td>Thường tự hết khi hàng về.</td></tr>
+      <tr><td><code>No open PO/STO</code></td><td>Không có đơn nào đang mở — âm không phải do chờ hàng về.</td><td>Không tự hết; cần tìm nguyên nhân tại cửa hàng.</td></tr>
+      <tr><td><code>Sold, no receipt</code></td><td>Có bán trong 30 ngày nhưng không có nhập.</td><td>Nhận hàng chưa nhập phiếu, quét nhầm mã khi bán, hoặc chuyển hàng giữa cửa hàng chưa ghi.</td></tr>
+      <tr><td><code>No movement</code></td><td>Không bán, không nhập trong 30 ngày.</td><td>Dòng âm "treo" — cần kiểm kê.</td></tr>
+      <tr><td><code>Sold &amp; received</code> / <code>Received, no sales</code></td><td>Có bán và có nhập / có nhập nhưng không bán trong 30 ngày.</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+
+  <h4>Lấy danh sách dòng cần kiểm</h4>
+  <ul class="pagepoints">
+    <li><b>Bước 1</b> — bấm <b>một</b> ô trong bảng phải (hoặc <b>một</b> thanh của biểu đồ trái).</li>
+    <li><b>Bước 2</b> — bấm nút <code>Show these lines in Follow-up list →</code> ở góc phải. Nút xám (<code>Select a cell or a bar first</code>) nghĩa là chưa chọn ô.</li>
+    <li><b>Bước 3</b> — Follow-up list mở ra chỉ với các dòng của ô vừa chọn, âm lâu nhất lên đầu. Xuất danh sách để giao cửa hàng.</li>
+    <li>Cách khác: chuột phải vào ô → <code>Drill through</code> → <code>Follow-up list</code>.</li>
+    <li class="watch"><b>Lưu ý:</b> chọn nhiều ô cùng lúc thì nút bị mờ. Sau khi mở từ một ô, mọi số trên Follow-up list — kể cả tab <code>Systemic (by item)</code> — chỉ tính các dòng của ô đó.</li>
+  </ul>
+
+  <div class="shots"><figure class="shot">
+    <img src="case-study-assets/ni-09-followup-drill.png" alt="Follow-up list mở từ Causes">
+    <figcaption><span class="badge">Kết quả</span>Follow-up list sau khi bấm nút từ ô <code>No open PO/STO</code> × <code>Sold, no receipt</code>: mọi dòng đều mang đúng hai nhãn này.</figcaption>
+  </figure></div>
+</div></section>
+
+<!-- ================= 07 PAGE 5 ================= -->
+<section id="p5"><div class="sec-inner">
+  <div class="sec-head"><div class="sec-num">07</div><h2>Follow-up list</h2></div>
+  <p class="lead">Dòng nào cần kiểm trước trong tuần này?</p>
+
+  <div class="shots"><figure class="shot">
+    <img src="case-study-assets/ni-08-followup.png" alt="Trang Follow-up list">
+    <figcaption><span class="badge">Trang 5</span>Hàng trên: số dòng của từng danh sách và diễn biến số dòng âm 63 ngày. Dưới: danh sách cửa hàng × mặt hàng, âm lâu nhất lên đầu.</figcaption>
+  </figure></div>
+
+  <ul class="pagepoints">
+    <li><b>Hai tab</b>: <code>By store</code> (từng dòng cửa hàng × mặt hàng) và <code>Systemic (by item)</code> (một dòng mỗi mặt hàng âm ở nhiều cửa hàng).</li>
+    <li><b>Thứ tự</b>: âm nhiều tuần nhất lên đầu, rồi đến số ngày âm, số ngày bán và giá trị.</li>
+    <li><b>Mở từ Detail</b>: chuột phải vào một miền, tỉnh hay cửa hàng trên matrix → <code>Drill through</code> → <code>Follow-up list</code> để xem riêng phần đó. <b>Mở từ Causes</b>: chọn một ô rồi bấm nút (xem mục Causes).</li>
+    <li><b>Slicer <code>Why unpriced</code></b> lọc theo lý do không có giá trị. Dòng <code>Unit suspect</code> ẩn mặc định, đếm ở thẻ <code>Hidden</code>.</li>
+    <li class="watch"><b>Dễ đọc sai nhất:</b> xuất dữ liệu (<code>More options … → Export data</code>) dừng ở 150.000 dòng. Dòng đỏ cuối trang báo khi danh sách vượt mức này — lọc theo miền hoặc chuỗi trước khi xuất.</li>
+  </ul>
+</div></section>
+
+<!-- ================= 08 FILTERS ================= -->
 <section id="filters"><div class="sec-inner">
-  <div class="sec-head"><div class="sec-num">05</div><h2>Bộ lọc — hai tầng</h2></div>
+  <div class="sec-head"><div class="sec-num">08</div><h2>Bộ lọc — hai tầng</h2></div>
 
   <h4>Tầng 1 — slicer ở cột trái</h4>
   <div class="screen">
-    <div class="row"><div class="k">Months</div><div class="v">Overview: chọn năm. Detail: chọn <b>một</b> tháng, hoặc để trống để xem ngày mới nhất.</div></div>
+    <div class="row"><div class="k">Months</div><div class="v">Overview: chọn năm. Detail: chọn <b>một</b> tháng, hoặc để trống để xem ngày mới nhất. 8 Weeks, Causes, Follow-up list không có slicer này — luôn xem số mới nhất.</div></div>
     <div class="row"><div class="k">Ownership</div><div class="v"><code>WCM</code> / <code>Consignment</code>. Mặc định <code>All</code>.</div></div>
     <div class="row"><div class="k">Assortment</div><div class="v"><code>Active</code> / <code>Out of assortment</code>. Mặc định <code>Active</code>.</div></div>
     <div class="row"><div class="k">PO/STO stage</div><div class="v">Lọc dòng âm theo tình trạng đơn hàng đang mở.</div></div>
+    <div class="row"><div class="k">Why unpriced</div><div class="v">Chỉ có ở Follow-up list: lọc theo lý do dòng không có giá trị.</div></div>
   </div>
 
   <h4>Tầng 2 — panel <code>Filters Settings</code> (nút <code>Filters</code> ở cột trái)</h4>
