@@ -678,7 +678,7 @@ function secDiag(o) {
   return `<section class="blk" id="b-diag"><div class="sh"><h2>Diagnosis</h2><span class="cnt${bad ? " bad" : ""}">${bad} of ${Object.keys(KIND).length} alerts</span></div><div class="shell"><div class="card dgs">${li}</div></div></section>`;
 }
 function secSales(o) {
-  const { v, c, tb } = o, cmp = (t, id) => `<span class="cmp">${tChip(t)}${o.partial && id !== "bs" ? id === "bill" ? PART : "" : own(v[id]) + chainD(c[id])}</span>`, opened = `store opened ${dm(ST[o.s].open_date)}`, cover = v.tgt.v != null && o.sw.tN < o.sw.od ? `<p class="fine" data-cov>Target covers ${o.sw.tN} of ${o.sw.od} days.</p>` : "";
+  const { v, c, tb } = o, cmp = (t, id) => `<span class="cmp">${tChip(t)}${o.partial && id !== "bs" ? id === "bill" ? PART : "" : own(v[id]) + (v[id].b ? chainD(c[id]) : "")}</span>`, opened = `store opened ${dm(ST[o.s].open_date)}`, cover = v.tgt.v != null && o.sw.tN < o.sw.od ? `<p class="fine" data-cov>Target covers ${o.sw.tN} of ${o.sw.od} days.</p>` : "";
   const note = o.isNew ? `<p class="note">${o.partial ? "Reference period incomplete" : "No reference period"}: ${opened}</p>` : "";
   let drv; const li = (l, k) => { const mx = Math.max(...[...up, ...dn].map(x => Math.abs(x.d))); return l.map(x => `<li data-m3><span class="t">${esc(x.t)}</span><span class="nu ${k}">${x.d > 0 ? "+" : "−"}${tx(Math.abs(x.d))}</span><span class="bar ${k}"><i style="transform:scaleX(${(Math.abs(x.d) / mx).toFixed(4)})"></i></span></li>`).join(""); };
   const sh = x => Math.abs(shownVal(x.d)) > 0, up = o.m3.filter(x => x.d > 0 && sh(x)).sort((a, b) => b.d - a.d).slice(0, TOP3), dn = o.m3.filter(x => x.d < 0 && sh(x)).sort((a, b) => a.d - b.d).slice(0, TOP3);
